@@ -1,0 +1,28 @@
+
+# =================================
+#       PHOENIXENGINE CONFIG
+# =================================
+
+settings:
+  server-name: "PhoenixEngine"
+  version: "26.4.1"
+  brand: "PhoenixDev"
+
+performance:
+  enabled: true
+
+  entity-optimization: true
+  chunk-optimization: true
+  memory-optimization: true
+
+  async-processing: true
+
+diagnostics:
+  enabled: true
+  startup-message: true
+  performance-report: true
+
+messages:
+  prefix: "&6&lPhoenixEngine &8» "
+  startup: "&6PhoenixEngine &f26.4.1 &7iniciado correctamente."
+  
