@@ -1,0 +1,62 @@
+
+package org.purpurmc.purpur;
+
+import org.bukkit.configuration.file.YamlConfiguration;
+
+import java.io.File;
+
+public final class PhoenixConfig {
+
+    private static final File FILE = new File("phoenix.yml");
+    private static YamlConfiguration config;
+
+    private PhoenixConfig() {}
+
+    public static void load() {
+        if (!FILE.exists()) {
+            try {
+                FILE.createNewFile();
+            } catch (Exception exception) {
+                throw new RuntimeException(
+                    "No se pudo crear phoenix.yml", exception
+                );
+            }
+        }
+
+        config = YamlConfiguration.loadConfiguration(FILE);
+    }
+
+    public static String getServerName() {
+        return config.getString(
+            "settings.server-name", "PhoenixEngine"
+        );
+    }
+
+    public static String getVersion() {
+        return config.getString(
+            "settings.version", "26.4.1"
+        );
+    }
+
+    public static boolean isPerformanceEnabled() {
+        return config.getBoolean("performance.enabled", true);
+    }
+
+    public static boolean isEntityOptimizationEnabled() {
+        return config.getBoolean(
+            "performance.entity-optimization", true
+        );
+    }
+
+    public static boolean isChunkOptimizationEnabled() {
+        return config.getBoolean(
+            "performance.chunk-optimization", true
+        );
+    }
+
+    public static boolean isMemoryOptimizationEnabled() {
+        return config.getBoolean(
+            "performance.memory-optimization", true
+        );
+    }
+}
