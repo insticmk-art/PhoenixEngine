@@ -10,7 +10,8 @@ public final class PhoenixConfig {
     private static final File FILE = new File("phoenix.yml");
     private static YamlConfiguration config;
 
-    private PhoenixConfig() {}
+    private PhoenixConfig() {
+    }
 
     public static void load() {
         if (!FILE.exists()) {
@@ -18,7 +19,7 @@ public final class PhoenixConfig {
                 FILE.createNewFile();
             } catch (Exception exception) {
                 throw new RuntimeException(
-                    "No se pudo crear phoenix.yml", exception
+                    "Could not create phoenix.yml", exception
                 );
             }
         }
@@ -57,6 +58,12 @@ public final class PhoenixConfig {
     public static boolean isMemoryOptimizationEnabled() {
         return config.getBoolean(
             "performance.memory-optimization", true
+        );
+    }
+
+    public static boolean isStartupMessageEnabled() {
+        return config.getBoolean(
+            "diagnostics.startup-message", true
         );
     }
 }
